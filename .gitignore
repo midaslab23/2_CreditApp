@@ -1,0 +1,37 @@
+# Entornos virtuales
+.env
+.venv
+env/
+venv/
+
+# Anaconda
+*.conda
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+dist/
+build/
+
+# VS Code
+.vscode/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# Datos sensibles — NO subir el CSV original ni credenciales
+bankloan_data.csv
+*.env
+secrets.toml
+
+# Artifacts — SÍ se suben (Streamlit Cloud los necesita)
+# Si fueran muy grandes, los excluirías aquí y usarías Git LFS
+# artifacts/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini

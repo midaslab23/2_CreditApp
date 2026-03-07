@@ -1,0 +1,38 @@
+{
+  "trained_at": "2026-03-07 00:38",
+  "best_clf": "Logistic Regression",
+  "best_reg": "Gradient Boosting",
+  "cat_cols": [
+    "Education"
+  ],
+  "num_cols": [
+    "Age",
+    "Employ",
+    "Address",
+    "Income",
+    "Leverage",
+    "Creddebt",
+    "OthDebt",
+    "MonthlyLoad",
+    "OthDebtRatio"
+  ],
+  "edu_order": [
+    "Bas",
+    "Med",
+    "SupInc",
+    "SupCom",
+    "Posg"
+  ],
+  "clf_names": [
+    "Logistic Regression",
+    "Random Forest",
+    "Gradient Boosting"
+  ],
+  "reg_names": [
+    "Ridge",
+    "Random Forest",
+    "Gradient Boosting"
+  ],
+  "n_train": 1191,
+  "n_test": 298
+}
