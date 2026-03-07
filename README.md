@@ -3,7 +3,7 @@
 Aplicación de evaluación crediticia construida con **Python**, **Scikit-learn** y **Streamlit**.  
 Predice la probabilidad de incumplimiento (*default*) de un cliente y estima el crédito asignado mediante modelos de Machine Learning.
 
-[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://TU_LINK_AQUI.streamlit.app)
+[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://2creditapp-y7uivp4bt5mktndtn9fbed.streamlit.app/)
 
 ---
 
@@ -59,8 +59,8 @@ Todos los modelos son optimizados con **GridSearchCV** y validación cruzada est
 
 **1. Clonar el repositorio**
 ```bash
-git clone https://github.com/TU_USUARIO/TU_REPO.git
-cd TU_REPO
+git clone https://github.com/midaslab23/2_CreditApp
+cd midaslab23/2:CreditApp
 ```
 
 **2. Crear entorno e instalar dependencias**

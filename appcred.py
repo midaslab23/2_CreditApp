@@ -108,6 +108,17 @@ st.sidebar.caption(f"🕐 Entrenado: {meta.get('trained_at', 'N/A')}")
 st.sidebar.caption(f"🏆 Mejor clf: **{meta.get('best_clf', '—')}**")
 st.sidebar.caption(f"🏆 Mejor reg: **{meta.get('best_reg', '—')}**")
 
+st.sidebar.divider()
+st.sidebar.markdown("""
+**Elaborado por:**<br>
+**Diego Eduardo Enríquez Hernández**<br><br>
+<a href="https://www.linkedin.com/in/diegoeduardoenriquezhernandez/" target="_blank">
+    <img src="https://cdn-icons-png.flaticon.com/512/174/174857.png" width="26" style="vertical-align:middle"/>
+    &nbsp; Ver perfil en LinkedIn
+</a><br><br>
+**Economics · ML/Data Science · Finance**
+""", unsafe_allow_html=True)
+
 # ══════════════════════════════════════════════════════════════════════════════
 # ── MÓDULO 1: EVALUACIÓN DE CLIENTE ──────────────────────────────────────────
 # ══════════════════════════════════════════════════════════════════════════════
@@ -149,9 +160,9 @@ def page_prediction():
     with c1:
         age       = st.number_input("Edad",               18, 90,   35, 1)
         education = st.selectbox("Educación", EDU_OPTIONS, format_func=lambda x: EDU_LABELS[x])
-        employ    = st.number_input("Años de empleo",      0, 50,    5, 1)
+        employ    = st.number_input("Años de empleado",      0, 50,    5, 1)
     with c2:
-        address   = st.number_input("Años en dirección",   0, 50,    3, 1)
+        address   = st.number_input("Años en viviendo en el mismo domicilio ",   0, 50,    3, 1)
         income    = st.number_input("Ingreso anual ($)",    0.0, 5000.0, 50.0, 1.0)
         leverage  = st.number_input("Apalancamiento",      0.0, 200.0, 10.0, 0.1,
                                     help="Deuda total / Ingreso")
