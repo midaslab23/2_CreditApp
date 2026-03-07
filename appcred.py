@@ -163,7 +163,7 @@ def page_prediction():
         employ    = st.number_input("Años de empleado",      0, 50,    5, 1)
     with c2:
         address   = st.number_input("Años en viviendo en el mismo domicilio ",   0, 50,    3, 1)
-        income    = st.number_input("Ingreso anual ($)",    0.0, 5000.0, 50.0, 1.0)
+        income    = st.number_input("Ingreso mensual ($)",    0.0, 5000.0, 50.0, 1.0)
         leverage  = st.number_input("Apalancamiento",      0.0, 200.0, 10.0, 0.1,
                                     help="Deuda total / Ingreso")
     with c3:
@@ -363,7 +363,7 @@ def plot_income_vs_credit(df):
         sub = sample[sample["Default"] == val]
         ax.scatter(sub["Income"], sub["AssignedCredit"], c=color, label=label,
                    alpha=0.6, edgecolors="white", linewidths=0.4, s=50)
-    ax.set_xlabel("Ingreso anual")
+    ax.set_xlabel("Ingreso mensual")
     ax.set_ylabel("Crédito asignado")
     ax.set_title("Relación Ingreso — Crédito Asignado")
     ax.legend()
