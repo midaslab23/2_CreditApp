@@ -16,11 +16,14 @@ Artefactos generados en /artifacts:
     model_metadata.json             resumen legible, mejores modelos
 """
 
-import json, warnings, time
+import json, os, warnings, time
 import numpy as np
 import pandas as pd
 from datetime import datetime
 from pathlib import Path
+from urllib.parse import quote_plus
+
+from dotenv import load_dotenv
 from sqlalchemy import create_engine
 
 from sklearn.model_selection import (
@@ -47,13 +50,15 @@ warnings.filterwarnings("ignore")
 # CONFIGURACIÓN GLOBAL
 # ══════════════════════════════════════════════════════════════════════════════
 
+load_dotenv()
+
 # Path siempre relativo al script, sin importar desde dónde lo corras
 ARTIFACTS_DIR = Path(__file__).parent / "artifacts"
 ARTIFACTS_DIR.mkdir(exist_ok=True)
 
 DB_CONFIG = {
-    "user":     "root",
-    "password": "DZ23das#",
+    "user":     os.getenv("MYSQL_USER", "root"),
+    "password": quote_plus(os.getenv("MYSQL_PASSWORD", "")),  # se lee del archivo .env
     "host":     "localhost",
     "port":     "3306",
     "db":       "credit",

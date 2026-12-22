@@ -8,18 +8,25 @@ Uso:
     python import_to_mysql.py
 """
 
-import pandas as pd
-from sqlalchemy import create_engine, text
 import math
+import os
+from pathlib import Path
+from urllib.parse import quote_plus
+
+import pandas as pd
+from dotenv import load_dotenv
+from sqlalchemy import create_engine, text
+
+load_dotenv()
 
 # ── Config ─────────────────────────────────────────────────────────────────────
-CSV_PATH   = "C:/Users/dimex/Desktop/APLICACIONES/2_APPCREDITRISK/bankloan_data.csv"   # ← cambia si tu archivo tiene otro nombre
+CSV_PATH   = Path(__file__).parent / "bankloan_data.csv"
 TABLE_NAME = "bankloan_data"
 CHUNK_SIZE = 5_000                 # registros por bloque
 
 DB_CONFIG = {
-    "user":     "root",
-    "password": "DZ23das#",
+    "user":     os.getenv("MYSQL_USER", "root"),
+    "password": quote_plus(os.getenv("MYSQL_PASSWORD", "")),  # se lee del archivo .env
     "host":     "localhost",
     "port":     "3306",
     "db":       "credit",
