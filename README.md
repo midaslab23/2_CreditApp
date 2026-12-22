@@ -1,9 +1,28 @@
-# 🏦 Credit Risk ML App
+# Temis · Riesgo de crédito
 
-Aplicación de evaluación crediticia construida con **Python**, **Scikit-learn** y **Streamlit**.  
-Predice la probabilidad de incumplimiento (*default*) de un cliente y estima el crédito asignado mediante modelos de Machine Learning.
+¿Qué tan probable es que un cliente deje de pagar? Temis estima la probabilidad de incumplimiento (*default*) y un monto de crédito a partir de 10 variables del solicitante.
 
-[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://2creditapp-y7uivp4bt5mktndtn9fbed.streamlit.app/)
+**[Abrir la app](https://2temis-credit-risk-f7mvutnacpw8ekewcjcade.streamlit.app/)**
+
+## Resultados
+
+Datos: 1,489 clientes, de los cuales 36.2% cayó en incumplimiento. Se entrenó con 1,191 y se probó con 298.
+
+| Modelo de incumplimiento | AUC | Exactitud | Incumplidos que detecta |
+|---|---|---|---|
+| **Regresión logística** | **0.844** | 73.5% | 75.0% |
+| Gradient Boosting | 0.815 | 74.5% | 58.3% |
+| Random Forest | 0.814 | 74.5% | 65.7% |
+
+La regresión logística, el modelo más simple, tuvo el mejor AUC y detectó más incumplidos. A cambio, de cada 10 clientes que marca como riesgosos, cerca de 4 sí pagaron.
+
+Fuente: `artifacts/analysis_data.joblib`, entrenamiento del 7 de marzo de 2026.
+
+## Limitaciones
+
+- **El origen de los datos (`bankloan_data.csv`) no está documentado.** Sirven para mostrar el método, no para decidir créditos reales.
+- **El R² de 0.99 en el monto de crédito no es mérito del modelo.** En 57% de los clientes, el monto coincide exactamente con una fórmula de ingreso, edad, educación y deudas que está en `train_model.py`.
+- No se revisó si el modelo trata distinto a algunos grupos, por ejemplo por edad.
 
 ---
 
@@ -36,12 +55,13 @@ Todos los modelos son optimizados con **GridSearchCV** y validación cruzada est
 ## 🗂️ Estructura del proyecto
 
 ```
-2_APPCREDITRISK/
+2_temis-credit-risk/
 │
 ├── appcred.py              # App principal de Streamlit
 ├── train_model.py          # Entrenamiento de modelos + generación de artefactos
 ├── sql.py                  # Importación del CSV a MySQL
-├── requirements.txt        # Dependencias del proyecto
+├── requirements.txt        # Dependencias, con versiones fijas
+├── .env.example            # Plantilla para tus datos de MySQL
 │
 ├── artifacts/              # Modelos entrenados y datos pre-computados
 │   ├── clf_*.joblib        # Pipelines de clasificación
@@ -59,8 +79,8 @@ Todos los modelos son optimizados con **GridSearchCV** y validación cruzada est
 
 **1. Clonar el repositorio**
 ```bash
-git clone https://github.com/midaslab23/2_CreditApp
-cd midaslab23/2:CreditApp
+git clone https://github.com/midaslab23/2_temis-credit-risk
+cd 2_temis-credit-risk
 ```
 
 **2. Crear entorno e instalar dependencias**
@@ -71,6 +91,9 @@ pip install -r requirements.txt
 ```
 
 **3. Iniciar MySQL y cargar los datos**
+
+Solo hace falta para volver a entrenar. Copia `.env.example` como `.env` y pon ahí tu usuario y contraseña de MySQL.
+
 ```bash
 # Asegúrate de tener MySQL corriendo
 net start MySQL80
