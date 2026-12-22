@@ -26,13 +26,13 @@ Fuente: `artifacts/analysis_data.joblib`, entrenamiento del 7 de marzo de 2026.
 
 ---
 
-## 📌 Módulos
+## 📌 Páginas
 
-| Módulo | Descripción |
+| Página | Descripción |
 |--------|-------------|
-| 👤 **Evaluación de cliente** | Ingresa los datos de un solicitante y obtén predicción de riesgo y crédito asignado |
-| 📊 **Análisis exploratorio** | Distribuciones, correlaciones, boxplots y análisis por clase |
-| 🤖 **Análisis de modelos** | Curvas ROC, matrices de confusión, curvas de aprendizaje e importancia de variables |
+| **Evaluar** | Captura los datos de un solicitante y obtén su riesgo de incumplimiento y un monto de crédito, con el modelo que elijas |
+| **Cartera** | Explora los clientes con los que se entrenaron los modelos |
+| **Modelos** | Compara qué tan bien aciertan los modelos y en qué variables se fijan |
 
 ---
 
@@ -63,6 +63,8 @@ Todos los modelos son optimizados con **GridSearchCV** y validación cruzada est
 ├── requirements.txt        # Dependencias, con versiones fijas
 ├── .env.example            # Plantilla para tus datos de MySQL
 │
+├── ui/                     # Componentes de diseño y gráficas
+├── assets/                 # Estilos, animación e iconos
 ├── artifacts/              # Modelos entrenados y datos pre-computados
 │   ├── clf_*.joblib        # Pipelines de clasificación
 │   ├── reg_*.joblib        # Pipelines de regresión
