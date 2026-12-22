@@ -1,0 +1,13 @@
+.balanza { color: #F6F3EC; font-size: 16px; line-height: 1.55; }
+.balanza svg { display: block; width: 100%; max-width: 600px; margin: 0 auto; overflow: visible; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.balanza .neon { stroke: #4EE0C9; stroke-width: 4; filter: drop-shadow(0 0 7px #4EE0C999); }
+.balanza .rosa { stroke: #FF7A8F; stroke-width: 4; filter: drop-shadow(0 0 7px #FF7A8F); }
+.balanza .hilo { stroke: #4EE0C9; stroke-width: 2; }
+.balanza text { text-anchor: middle; font-family: inherit; fill: #B4BACB; font-size: 20px; }
+.balanza .cifra { fill: #F6F3EC; font-size: 29px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.balanza .cifra.no { fill: #FF7A8F; }
+.balanza .abajo { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px 40px; margin-top: 22px; }
+.balanza .abajo > div:first-child { flex: 1 1 260px; }
+.balanza .veredicto, .balanza .monto { font-weight: 700; font-size: 42px; line-height: 1.1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.balanza .monto { color: #A2F5E8; text-shadow: 0 0 28px #4EE0C973; }
+.balanza p { margin: 6px 0 0; color: #B4BACB; font-weight: 300; }
